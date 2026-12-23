@@ -13,6 +13,7 @@ PROFILE = {
     ),
     'github_url': 'https://github.com/patrykstapor',
     'github_handle': 'patrykstapor',
+    'linkedin_url': 'https://www.linkedin.com/in/patryk-st%C4%85p%C3%B3r-033b64165/',
     'email': 'patrykstapor16@gmail.com',
 }
 

@@ -44,3 +44,5 @@ class StronaPagesTests(TestCase):
         self.assertContains(response, 'Patryk Stąpór')
         self.assertContains(response, 'patrykstapor16@gmail.com')
         self.assertContains(response, 'praca zdalna')
+        self.assertContains(response, 'https://www.linkedin.com/in/patryk-st%C4%85p%C3%B3r-033b64165/')
+        self.assertContains(response, 'LinkedIn')
