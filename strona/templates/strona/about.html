@@ -1,0 +1,73 @@
+{% extends 'strona/base.html' %}
+{% load static %}
+
+{% block title %}O mnie · {{ profile.site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero wrap split">
+    <div>
+      <p class="eyebrow">O mnie</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="lead">{{ profile.intro }}</p>
+    </div>
+    <figure class="portrait portrait-small">
+      <img
+        src="{% static 'strona/img/portret.jpg' %}"
+        alt="Zdjęcie Patryka Stąpóra"
+        width="687"
+        height="687"
+      />
+    </figure>
+  </section>
+
+  <section class="section wrap prose">
+    <h2>Jak pracuję</h2>
+    <p>
+      Najpierw ustalam, co aplikacja ma robić. Potem składam prosty, czytelny
+      projekt: modele, widoki, szablony i style. Wolę kod, który da się później
+      otworzyć i poprawić, niż efektowny skrót bez struktury.
+    </p>
+    <p>
+      Uczę się przez budowanie. Na tej stronie zebrałem projekty, które pokazują
+      Python w praktyce: narzędzie okienkowe i tę witrynę w Django.
+    </p>
+    <h2>Na czym się skupiam</h2>
+    <ul>
+      <li>aplikacje w Pythonie,</li>
+      <li>programowanie w C#,</li>
+      <li>wsparcie IT,</li>
+      <li>strony i serwisy w Django oraz Flasku,</li>
+      <li>czytelny interfejs po polsku,</li>
+      <li>projekty, które da się uruchomić lokalnie i sprawdzić.</li>
+    </ul>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Wykształcenie</p>
+      <h2>{{ education.school }}</h2>
+    </div>
+    <article class="card education-card">
+      <p class="stack">Kierunek</p>
+      <h3>{{ education.field }}</h3>
+      <p>{{ education.detail }}</p>
+    </article>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Praca zawodowa</p>
+      <h2>Historia zatrudnienia</h2>
+    </div>
+    <div class="timeline">
+      {% for job in experience %}
+        <article class="card timeline-item">
+          <p class="stack">{{ job.period }}</p>
+          <h3>{{ job.role }}</h3>
+          <p class="company">{{ job.company }}</p>
+          <p>{{ job.detail }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

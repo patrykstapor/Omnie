@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{{ profile.site_name }}{% endblock %}</title>
+    <meta
+      name="description"
+      content="Strona informacyjna Patryka Stąpóra, programisty i absolwenta informatyki na Politechnice Świętokrzyskiej."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'strona/css/style.css' %}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="logo" href="{% url 'home' %}">{{ profile.site_name }}</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          Menu
+        </button>
+        <nav id="menu" class="site-nav" aria-label="Główne">
+          <a href="{% url 'home' %}" {% if page == 'home' %}aria-current="page"{% endif %}>Start</a>
+          <a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>O mnie</a>
+          <a href="{% url 'projects' %}" {% if page == 'projects' %}aria-current="page"{% endif %}>Projekty</a>
+          <a href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}>Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="tresc">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>{{ profile.name }} · {{ profile.role }}</p>
+        <p>
+          <a href="{{ profile.github_url }}">GitHub</a>
+          ·
+          <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        </p>
+      </div>
+    </footer>
+    <script src="{% static 'strona/js/nav.js' %}"></script>
+  </body>
+</html>

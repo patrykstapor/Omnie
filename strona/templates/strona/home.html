@@ -1,0 +1,84 @@
+{% extends 'strona/base.html' %}
+{% load static %}
+
+{% block title %}{{ profile.name }} · {{ profile.site_name }}{% endblock %}
+
+{% block content %}
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ profile.role }}</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="lead">{{ profile.headline }}</p>
+      <p>{{ profile.intro }}</p>
+      <div class="hero-actions">
+        <a class="button" href="{% url 'projects' %}">Zobacz projekty</a>
+        <a class="button button-ghost" href="{% url 'about' %}">Więcej o mnie</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img
+        src="{% static 'strona/img/portret.jpg' %}"
+        alt="Zdjęcie Patryka Stąpóra"
+        width="687"
+        height="687"
+      />
+    </figure>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Doświadczenie</p>
+      <h2>Praca zawodowa</h2>
+    </div>
+    <div class="timeline">
+      {% for job in experience %}
+        <article class="card timeline-item">
+          <p class="stack">{{ job.period }}</p>
+          <h3>{{ job.role }}</h3>
+          <p class="company">{{ job.company }}</p>
+          <p>{{ job.detail }}</p>
+        </article>
+      {% endfor %}
+    </div>
+    <p class="section-more">
+      <a href="{% url 'about' %}">Wykształcenie i pełny opis</a>
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Umiejętności</p>
+      <h2>Czym się zajmuję</h2>
+    </div>
+    <div class="skill-grid">
+      {% for skill in skills %}
+        <article class="card">
+          <h3>{{ skill.name }}</h3>
+          <p>{{ skill.detail }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Praca</p>
+      <h2>Wybrane projekty</h2>
+    </div>
+    <div class="project-list">
+      {% for project in projects %}
+        <article class="project-card">
+          <p class="stack">{{ project.stack }}</p>
+          <h3>{{ project.name }}</h3>
+          <p>{{ project.summary }}</p>
+          {% if project.url %}
+            <a href="{{ project.url }}">Repozytorium</a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    <p class="section-more">
+      <a href="{% url 'projects' %}">Pełna lista projektów</a>
+    </p>
+  </section>
+{% endblock %}

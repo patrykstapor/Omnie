@@ -1,0 +1,29 @@
+{% extends 'strona/base.html' %}
+
+{% block title %}Projekty · {{ profile.site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero wrap">
+    <p class="eyebrow">Projekty</p>
+    <h1>Rzeczy, które zbudowałem.</h1>
+    <p class="lead">
+      Krótki przegląd prac. Każdy projekt ma konkretny cel i da się go opisać
+      bez marketingowego szumu.
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <div class="project-list">
+      {% for project in projects %}
+        <article class="project-card">
+          <p class="stack">{{ project.stack }}</p>
+          <h2>{{ project.name }}</h2>
+          <p>{{ project.summary }}</p>
+          {% if project.url %}
+            <a href="{{ project.url }}">Zobacz na GitHubie</a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
